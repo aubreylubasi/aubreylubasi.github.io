@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Built ZM Phish Hunter | Aubrey Lubasi</title>
+<meta name="description" content="How Aubrey Lubasi built ZM Phish Hunter, a free tool that watches for new websites imitating Zambian banks, mobile money services and public bodies.">
+<meta name="author" content="Aubrey Lubasi">
+<link rel="canonical" href="https://aubreylubasi.dev/blog/how-i-built-zm-phish-hunter.html">
+<meta property="og:title" content="How I Built ZM Phish Hunter">
+<meta property="og:description" content="An early warning for fake Zambian bank and mobile money sites: how it works, what it found and where it falls short.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aubreylubasi.dev/blog/how-i-built-zm-phish-hunter.html">
+<meta name="theme-color" content="#13261C">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2313261C'/><text x='16' y='22' font-family='Arial,Helvetica,sans-serif' font-size='15' font-weight='700' fill='%23F1F4EF' text-anchor='middle'>AL</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"How I Built ZM Phish Hunter","datePublished":"2026-11-30","author":{"@type":"Person","name":"Aubrey Lubasi","url":"https://aubreylubasi.dev"},"mainEntityOfPage":"https://aubreylubasi.dev/blog/how-i-built-zm-phish-hunter.html"}
+</script>
+<style>
+  :root { --paper:#F1F4EF; --ink:#13261C; --green:#1E6B3E; --muted:#536559; --line:#CBD6CE; --orange:#F08A24; --sans:"Archivo","Helvetica Neue",Arial,sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:1.0625rem; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--green); text-underline-offset:0.2em; text-decoration-thickness:1px; }
+  a:hover { text-decoration-thickness:2px; }
+  :focus-visible { outline:3px solid var(--orange); outline-offset:3px; border-radius:2px; }
+  .wrap { width:min(40rem, 100% - 3rem); margin-inline:auto; }
+  .top { padding:1.25rem 0; }
+  .top .wrap { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; width:min(72rem, 100% - 3rem); }
+  .top a { color:var(--ink); text-decoration:none; }
+  .top .home { font-weight:700; font-stretch:112%; }
+  .top a:hover { text-decoration:underline; }
+  header.post { padding:clamp(2rem,6vw,4rem) 0 1.5rem; }
+  h1 { margin:0 0 1rem; font-size:clamp(2.3rem,7vw,3.6rem); font-weight:800; font-stretch:118%; line-height:0.98; letter-spacing:-0.02em; }
+  .meta { color:var(--muted); font-size:0.95rem; margin:0; }
+  h2 { margin:2.5rem 0 0.6rem; font-size:1.45rem; font-weight:700; font-stretch:112%; line-height:1.2; }
+  p, ul { margin:0 0 1rem; }
+  ul { padding-left:1.2rem; }
+  li { margin-bottom:0.35rem; }
+  .lead { font-size:1.2rem; }
+  table { width:100%; border-collapse:collapse; margin:0 0 1rem; font-size:0.95rem; }
+  th, td { text-align:left; padding:0.4rem 0.5rem; border-bottom:1px solid var(--line); }
+  code { font-size:0.92em; background:#E3EAE4; padding:0.05em 0.3em; border-radius:3px; }
+  .cta { margin:2.5rem 0 0; padding:1.25rem 0 0; border-top:1px solid var(--line); }
+  footer { margin-top:3rem; padding:2rem 0 3rem; color:var(--muted); font-size:0.9rem; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="home" href="/">Aubrey Lubasi</a>
+    <a href="https://github.com/aubreylubasi/zm-phish-hunter">Code on GitHub</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="post">
+    <h1>How I Built ZM Phish Hunter</h1>
+    <p class="meta">By Aubrey Lubasi · Ndola, Zambia · 30 November 2026</p>
+  </header>
+
+  <p class="lead">Fake Airtel Money, MTN MoMo, Zanaco and ZRA links reach people by SMS and WhatsApp every day. By the time one is reported, someone has usually lost money. I wanted a warning that goes off when the fake site is being set up, not after it has been shared.</p>
+
+  <h2>The problem</h2>
+  <p>A scammer needs a website address that looks close enough to the real one: a letter swapped, a word like "login" or "bonus" added, a cheap ending like <code>.top</code>. The big global phishing feeds are good at international brands, but they are not tuned for Zambian banks, mobile money services or public bodies. Nobody was watching for <code>zanac0</code> or <code>secure-zesco</code>.</p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>Guess like a scammer.</strong> For each of 12 Zambian brands it builds the names a scammer would likely register: misspellings, digits for letters, lure words and cheap endings. That comes to about 25,000 names.</li>
+    <li><strong>Ask DNS which ones exist.</strong> It skips the brand's real sites and keeps the rest.</li>
+    <li><strong>Check when the site appeared.</strong> For new names it looks up the first certificate in the public Certificate Transparency logs, which shows roughly when the site was set up.</li>
+    <li><strong>Score it out of 100.</strong> Points for using a protected brand name, near-miss spelling, lure words, cheap endings, free hosting and a very new certificate. 70 or more is high and goes to my Telegram. 50 or more is medium and goes in the report.</li>
+  </ul>
+  <p>It runs by itself every 6 hours on GitHub Actions, for free, and publishes a report with every domain written as <code>example[.]com</code> so nobody clicks one by accident.</p>
+
+  <h2>It is passive on purpose</h2>
+  <p>The tool only does DNS lookups and reads public certificate logs. It never visits, scans or attacks any website. As a network security student I wanted something I could run in the open without touching anyone's systems. A finding is a lead to check, not proof of a scam: some names belong to real businesses, resellers or the brands themselves.</p>
+
+  <h2>What it found</h2>
+  <p>The first run listed 37 look-alike domains across the brands it watches: 36 medium and 1 high. Most were older registrations that already existed, which is expected on a first run. Since then it only reports names that are new. I check each lead by hand before telling anyone about it.</p>
+
+  <h2>What didn't work</h2>
+  <p>My first idea was to search the certificate logs for any name containing a brand, which would catch names I never thought to guess. In testing, crt.sh's "contains" search returned 2 certificates for "zanaco" where an exact lookup of the real site returned 474. It was missing most of its own data, so I switched to generating candidate names and checking them directly.</p>
+
+  <h2>Known limits</h2>
+  <ul>
+    <li>It only finds names it thought to try. A fake site with an unusual name is missed.</li>
+    <li>It judges the name, not the page. It cannot yet tell that a page copies Zanaco's login screen.</li>
+    <li>A name with no website address in DNS yet is not seen until it gets one.</li>
+  </ul>
+
+  <h2>What's next</h2>
+  <p>Taking a screenshot of high-scoring sites and comparing them to the real login pages, so a lead comes with evidence. After that, sending confirmed findings straight to the brand's fraud team and ZICTA.</p>
+
+  <div class="cta">
+    <p>The code, tests and latest report are on <a href="https://github.com/aubreylubasi/zm-phish-hunter">GitHub</a>. If you work in fraud or security at a Zambian bank or mobile money provider and want alerts for your brand, email me at <a href="mailto:aubrey@aubreylubasi.dev">aubrey@aubreylubasi.dev</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Aubrey Lubasi · <a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms of use</a></div>
+</footer>
+
+</body>
+</html>

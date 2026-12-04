@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How I Built TerraWatch Zambia | Aubrey Lubasi</title>
-<meta name="description" content="How Aubrey Lubasi built TerraWatch Zambia, which uses free satellite data to flag land clearing, muddy rivers and floods in Zambia for people to check on the ground.">
+<meta name="description" content="How Aubrey Lubasi built TerraWatch Zambia, which uses free satellite data to flag land clearing, muddy rivers and floods in Zambia for people to check on the ground, and how it was tested on real rivers.">
 <meta name="author" content="Aubrey Lubasi">
 <link rel="canonical" href="https://aubreylubasi.dev/blog/how-i-built-terrawatch-zambia.html">
 <meta property="og:title" content="How I Built TerraWatch Zambia">
@@ -76,7 +76,7 @@
     <li><strong>Finds new bare ground.</strong> It compares Sentinel-2 satellite images from now with the same months last year and marks places where trees or grass have turned into bare soil. Sentinel-1 radar sees through cloud, so sites hidden in the rainy season are not missed.</li>
     <li><strong>Watches the water.</strong> It measures how muddy rivers and dams are and flags water that has become unusually muddy.</li>
     <li><strong>Adds context to every site.</strong> Mining licence areas, protected areas, fire alerts (burning can look like clearing), Global Forest Watch alerts, new lights at night from generators, and reports sent in by the public.</li>
-    <li><strong>Scores it twice.</strong> A priority score for how serious a change would be if it is real, and a confidence score for how likely it is to be real. Every point in both scores is explained.</li>
+    <li><strong>Ranks what to check first.</strong> A priority score for how serious a change would be if it is real, plus an evidence checklist. The checklist is labelled as not yet calibrated until enough sites have been checked on the ground; then a model trained on those real outcomes replaces it.</li>
     <li><strong>Reports.</strong> A map dashboard, a PDF evidence pack per site, alerts by email, WhatsApp and Telegram, and river flood forecasts for the whole country.</li>
     <li><strong>Checks a river from your phone.</strong> A Telegram bot: type <code>/water Kafue Kitwe</code> or drop a pin, and it replies with a before and after picture and a reading in a few minutes.</li>
   </ul>
@@ -121,31 +121,46 @@
     <img src="img/terrawatch-after-kafue.jpg" width="640" height="1004" loading="lazy" alt="Telegram reply from the TerraWatch bot. The cross is on the Kafue River, the water measured is outlined in blue, and the reading says about the same as a year ago, muddiness index minus 0.10 a year ago and minus 0.09 now, about 101 hectares of water.">
     <figcaption>4 December 2026. The cross is on the Kafue River, the water measured is outlined in blue, the colours are natural and the reading makes sense: muddiness -0.10 a year ago and -0.09 now, about 101 ha of river.</figcaption>
   </figure>
-  <p>The same day I added three things a real monitoring service needs:</p>
+  <p>The same day I added the things a real monitoring service needs: comparing the same weeks of the last three years, checking rainfall before each set of images, and alert levels instead of verdicts: INVESTIGATE (unusual, worth checking on the ground), WATCH (check again in two to four weeks) or NO UNUSUAL CHANGE.</p>
+
+  <h2>From a points score to a statistical test</h2>
+  <p>My first "confidence score" added up points: more for more images, fewer for small patches. A reviewer pointed out two problems. The points were my own guesses, not a measured method. And four images of a river taken a few days apart are not four independent observations, because they share the same weather and river flow. Both were right, so I rebuilt it:</p>
   <ul>
-    <li><strong>Compare like with like.</strong> Rivers are muddier and wider in the rainy season, so the bot compares the same weeks of the last three years and checks the rainfall in the month before each set of images.</li>
-    <li><strong>A confidence score from 0 to 100.</strong> More points for more clear water, more images and more past years; fewer points for small patches, patchy readings and unusually wet weeks.</li>
-    <li><strong>Alert levels instead of verdicts.</strong> INVESTIGATE (unusual, worth checking on the ground), WATCH (check again in two to four weeks) or NO UNUSUAL CHANGE.</li>
+    <li><strong>Each image is measured on its own</strong> and weighted by how clear the water and its surroundings are. Images where most of the water is hidden, or the area is mostly cloud, are dropped.</li>
+    <li><strong>Images a few days apart count as one look.</strong> Ten pictures of the same week are not ten pieces of evidence.</li>
+    <li><strong>Season and rain are allowed for.</strong> Past images are weighted by how close they are in the season, and readings are corrected for rainfall when the data allow it.</li>
+    <li><strong>The answer is a probability</strong>, not points: how often ordinary year-to-year changes would give water this muddy, for example "about 1 time in 250". How good the data are is reported separately.</li>
   </ul>
-  <p>On live data, the Kafue River at Kafue town and Mindolo Dam in Kitwe both come back "no unusual change" with high confidence (100 and 90). A narrow, tree-lined stretch of the Kafue near Kitwe, where only a tiny patch of water is visible, comes back as WATCH with low confidence (38) instead of a false alarm.</p>
+
+  <h2>Testing it on real rivers</h2>
+  <p>A method is only worth something if it is tested. I ran the check on points every 25 km along 11 Zambian rivers and lakes, at past dates with no known incident.</p>
+  <ul>
+    <li><strong>False alarms:</strong> 72 checks had enough clear water, and none gave a false INVESTIGATE, so the rate is likely under 4%.</li>
+    <li><strong>It was too cautious.</strong> Real rivers varied less than the method assumed, so its error margins were 1.4 times too wide. I corrected them using half the checks and tested the correction on the other half, where it came out right.</li>
+    <li><strong>One of my rules was bad.</strong> Flagging open water that grew or shrank by 30% went off on 1 check in 5, mostly on the Luangwa's shifting sandbanks. It is now a note, not an alert.</li>
+    <li><strong>It missed a real spill.</strong> I tested the Kafue after the tailings dam failure at Chambishi on 18 February 2025. In the rainy season cloud left only one or two clear images per check, and stretches upstream of the spill were muddier too, so rain could not be ruled out. It never reached INVESTIGATE.</li>
+  </ul>
+  <p>That last result is the most useful thing the test taught me. On its own, a free satellite is weak in the rainy season, exactly when spills often happen. The bot now says so in every reply, and the next step is adding a second satellite and measuring turbidity on the ground.</p>
 
   <h2>What I learned</h2>
   <ul>
     <li>A number outside the possible range is a bug, not a finding. The -1628 was the clue that led to the real problem.</li>
     <li>Test with real places on a real phone. Every one of these bugs passed my automated tests and only showed up on real data.</li>
     <li>For the people this is built for, saying "I'm not sure" is worth more than a confident wrong answer.</li>
+    <li>A score that looks precise is not the same as a score that has been tested. Publishing what the test found, including a missed incident, is part of the work.</li>
   </ul>
 
   <h2>Known limits</h2>
   <ul>
     <li>Satellites see colour, not chemistry. Acid and dissolved metals are invisible from space and need a water test kit or a lab.</li>
     <li>Pixels are 10 m wide, so streams narrower than about 30 m are hard to see.</li>
-    <li>Cloud in the rainy season leaves fewer clear images.</li>
+    <li>Cloud in the rainy season leaves too few clear images. In testing, it did not detect the February 2025 Kafue spill.</li>
+    <li>The satellite readings have not yet been compared with turbidity measured in the water.</li>
     <li>The licence check is only as good as the licence data. I have written to the Ministry of Mines for the official licence boundaries.</li>
   </ul>
 
   <h2>What's next</h2>
-  <p>Moving the bot to an always-on server so replies take seconds, loading the official mining licence boundaries, and checking flagged sites on the ground with water samples so the thresholds are tuned on real evidence.</p>
+  <p>Measuring turbidity at fixed points on the Kafue on days the satellite passes over, so the readings can be checked against the water itself. Adding Landsat 8 and 9 for more clear images in the rainy season. Moving the bot to an always-on server so replies take seconds, and loading the official mining licence boundaries.</p>
   <p>Built with Python, Sentinel-2 and Sentinel-1 satellite data, OpenStreetMap, Open-Meteo weather history, FastAPI, SQLite, Leaflet, GitHub Actions and the Telegram and WhatsApp APIs.</p>
 
   <div class="cta">

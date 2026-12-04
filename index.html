@@ -230,6 +230,18 @@
 
       <article class="project">
         <div>
+          <h3>TerraWatch Zambia</h3>
+          <p class="status wip">Working prototype</p>
+        </div>
+        <div>
+          <p>Uses free satellite images to watch Zambian land and rivers. It finds new bare ground where there were trees, rivers and dams that have turned unusually muddy, and river floods coming. Each site is checked against mining licence areas, protected areas, fires and lights at night, then scored twice: how serious it would be, and how sure the system is that it is real. A Telegram bot checks any river from a phone in a few minutes. It flags changes for people to check on the ground; it never declares illegal mining or pollution.</p>
+          <p class="built">Built with Python, Sentinel-2 and Sentinel-1 satellite data, OpenStreetMap, FastAPI, Leaflet and GitHub Actions.</p>
+          <p class="links"><a href="blog/how-i-built-terrawatch-zambia.html">How I built it, with before and after screenshots</a> · Code private, demo on request</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
           <h3>MineReady</h3>
           <p class="status wip">Prototype, pilot open</p>
         </div>
@@ -328,6 +340,7 @@
         <div>
           <h3>Data and infrastructure</h3>
           <ul>
+            <li>Satellite imagery: Sentinel-1 radar and Sentinel-2</li>
             <li>SQLite and PostgreSQL</li>
             <li>Docker</li>
             <li>GitHub Actions</li>

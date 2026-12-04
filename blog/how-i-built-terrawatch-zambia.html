@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Built TerraWatch Zambia | Aubrey Lubasi</title>
+<meta name="description" content="How Aubrey Lubasi built TerraWatch Zambia, which uses free satellite data to flag land clearing, muddy rivers and floods in Zambia for people to check on the ground.">
+<meta name="author" content="Aubrey Lubasi">
+<link rel="canonical" href="https://aubreylubasi.dev/blog/how-i-built-terrawatch-zambia.html">
+<meta property="og:title" content="How I Built TerraWatch Zambia">
+<meta property="og:description" content="Satellite checks on Zambian land and rivers from a phone: what it does, what went wrong on the first tests and how I fixed it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aubreylubasi.dev/blog/how-i-built-terrawatch-zambia.html">
+<meta property="og:image" content="https://aubreylubasi.dev/blog/img/terrawatch-after-kafue.jpg">
+<meta name="theme-color" content="#13261C">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2313261C'/><text x='16' y='22' font-family='Arial,Helvetica,sans-serif' font-size='15' font-weight='700' fill='%23F1F4EF' text-anchor='middle'>AL</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"How I Built TerraWatch Zambia","datePublished":"2026-12-04","author":{"@type":"Person","name":"Aubrey Lubasi","url":"https://aubreylubasi.dev"},"mainEntityOfPage":"https://aubreylubasi.dev/blog/how-i-built-terrawatch-zambia.html","image":"https://aubreylubasi.dev/blog/img/terrawatch-after-kafue.jpg"}
+</script>
+<style>
+  :root { --paper:#F1F4EF; --ink:#13261C; --green:#1E6B3E; --muted:#536559; --line:#CBD6CE; --orange:#F08A24; --sans:"Archivo","Helvetica Neue",Arial,sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:1.0625rem; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--green); text-underline-offset:0.2em; text-decoration-thickness:1px; }
+  a:hover { text-decoration-thickness:2px; }
+  :focus-visible { outline:3px solid var(--orange); outline-offset:3px; border-radius:2px; }
+  .wrap { width:min(40rem, 100% - 3rem); margin-inline:auto; }
+  .top { padding:1.25rem 0; }
+  .top .wrap { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; width:min(72rem, 100% - 3rem); }
+  .top a { color:var(--ink); text-decoration:none; }
+  .top .home { font-weight:700; font-stretch:112%; }
+  .top a:hover { text-decoration:underline; }
+  header.post { padding:clamp(2rem,6vw,4rem) 0 1.5rem; }
+  h1 { margin:0 0 1rem; font-size:clamp(2.3rem,7vw,3.6rem); font-weight:800; font-stretch:118%; line-height:0.98; letter-spacing:-0.02em; }
+  .meta { color:var(--muted); font-size:0.95rem; margin:0; }
+  h2 { margin:2.5rem 0 0.6rem; font-size:1.45rem; font-weight:700; font-stretch:112%; line-height:1.2; }
+  h3 { margin:1.75rem 0 0.4rem; font-size:1.15rem; font-weight:700; font-stretch:112%; }
+  p, ul, ol { margin:0 0 1rem; }
+  ul, ol { padding-left:1.2rem; }
+  li { margin-bottom:0.35rem; }
+  .lead { font-size:1.2rem; }
+  code { font-size:0.92em; background:#E3EAE4; padding:0.05em 0.3em; border-radius:3px; }
+  figure { margin:1.5rem 0; }
+  figure img { display:block; width:100%; max-width:24rem; height:auto; border-radius:8px; border:1px solid var(--line); }
+  figcaption { margin-top:0.5rem; font-size:0.92rem; color:var(--muted); max-width:30rem; }
+  .pair { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1rem; }
+  .pair figure { margin:0; }
+  .tag { display:inline-block; font-size:0.8rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:0.1rem 0.45rem; border-radius:4px; margin-bottom:0.4rem; }
+  .tag.before { background:#F6DCC2; color:#7A3E06; }
+  .tag.after { background:#CFE6D6; color:#1E6B3E; }
+  .cta { margin:2.5rem 0 0; padding:1.25rem 0 0; border-top:1px solid var(--line); }
+  footer { margin-top:3rem; padding:2rem 0 3rem; color:var(--muted); font-size:0.9rem; border-top:1px solid var(--line); }
+  @media (max-width: 560px) { .pair { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <a class="home" href="/">Aubrey Lubasi</a>
+    <a href="/#projects">All projects</a>
+  </div>
+</div>
+<main class="wrap">
+  <header class="post">
+    <h1>How I Built TerraWatch Zambia</h1>
+    <p class="meta">By Aubrey Lubasi · Ndola, Zambia · 4 December 2026</p>
+  </header>
+
+  <p class="lead">Zambia has more land, rivers and mining areas than inspectors can visit. Free satellites photograph all of it every few days. I wanted a system that looks at those pictures and tells people where to go and check.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Finds new bare ground.</strong> It compares Sentinel-2 satellite images from now with the same months last year and marks places where trees or grass have turned into bare soil. Sentinel-1 radar sees through cloud, so sites hidden in the rainy season are not missed.</li>
+    <li><strong>Watches the water.</strong> It measures how muddy rivers and dams are and flags water that has become unusually muddy.</li>
+    <li><strong>Adds context to every site.</strong> Mining licence areas, protected areas, fire alerts (burning can look like clearing), Global Forest Watch alerts, new lights at night from generators, and reports sent in by the public.</li>
+    <li><strong>Scores it twice.</strong> A priority score for how serious a change would be if it is real, and a confidence score for how likely it is to be real. Every point in both scores is explained.</li>
+    <li><strong>Reports.</strong> A map dashboard, a PDF evidence pack per site, alerts by email, WhatsApp and Telegram, and river flood forecasts for the whole country.</li>
+    <li><strong>Checks a river from your phone.</strong> A Telegram bot: type <code>/water Kafue Kitwe</code> or drop a pin, and it replies with a before and after picture and a reading in a few minutes.</li>
+  </ul>
+
+  <h2>It flags, it does not accuse</h2>
+  <p>A satellite shows that something changed. It cannot show who did it or why. Muddy water can come from rain, farming, sand mining, building work or mine tailings, and new bare ground can be a new farm. So TerraWatch never says "illegal mining" or "pollution". It says a change is worth checking on the ground, and every alert, PDF and dashboard page says that too. For a tool meant for government offices, one confident false alarm would cost more trust than ten missed sites.</p>
+
+  <h2>Where it started</h2>
+  <p>The first time I tested the water bot on my phone, it ran. It just gave answers that were wrong. These are real screenshots from 3 December 2026.</p>
+
+  <div class="pair">
+    <figure>
+      <span class="tag before">Before</span>
+      <img src="img/terrawatch-before-town.jpg" width="640" height="818" loading="lazy" alt="Telegram reply from the TerraWatch bot. The yellow cross sits on a town, and the reply says the muddiness index was minus 1628.53, which is impossible.">
+      <figcaption>The cross is on buildings in Kafue town, not the river, and the muddiness index reads -1628.53. That index can only go from -1 to +1.</figcaption>
+    </figure>
+    <figure>
+      <span class="tag before">Before</span>
+      <img src="img/terrawatch-before-false-alarm.jpg" width="640" height="868" loading="lazy" alt="Telegram reply saying the river is much muddier than a year ago, based on an index of minus 238 a year ago.">
+      <figcaption>A false alarm: "MUCH MUDDIER, possible tailings", worked out from an index of -238.28. This is exactly what must never reach a ministry.</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <span class="tag before">Before</span>
+    <img src="img/terrawatch-before-wrong-place.jpg" width="640" height="981" loading="lazy" alt="Telegram chat. A request for the Kafue near Kitwe was matched to a hostel called Kafue. Several requests sent between 5 PM and 6 PM got no answer until 8:39 PM.">
+    <figcaption>"Kafue Kitwe" was matched to a hostel called Kafue. Requests sent at 5 PM were answered at 8:39 PM, and some twice.</figcaption>
+  </figure>
+
+  <h2>What was wrong, and the fix</h2>
+  <h3>1. Every number was 0.1 too dark</h3>
+  <p>Since 2022, Sentinel-2 images are stored with a +0.1 shift that software has to remove. The copies I download already have it removed, but they still list the correction, so my code removed it a second time. Water that reflects about 3% of light came out at minus 7%. Dividing small negative numbers gave -1628. I only found it by printing the raw numbers straight from each image over the Kafue River. This bug also affected the land clearing scans, not just the bot.</p>
+  <h3>2. It measured roofs, not water</h3>
+  <p>Dark roofs and shadows were passing as water. Now water has to pass proper colour tests, with separate tests for clear water, very muddy water and narrow rivers, or be marked as water by the satellite's own classification. The bot measures only the stretch of water nearest the point, up to 1.5 km away, and outlines it in blue so you can see exactly what was measured.</p>
+  <h3>3. It looked in the wrong place</h3>
+  <p>On the map service I used, a long river like the Kafue has a single point that can be hundreds of kilometres from your town. Now the bot downloads the river's full shape and takes the part closest to the town you typed.</p>
+  <h3>4. Slow and repeated replies</h3>
+  <p>The bot runs for free on GitHub Actions, which sometimes starts hours late. If a run was cut off, the next one answered the same messages again. Now each message is marked as read before it is checked, repeated requests are checked once, and a late reply starts with an apology and the time you sent it.</p>
+
+  <h2>Where it is now</h2>
+  <figure>
+    <span class="tag after">Now</span>
+    <img src="img/terrawatch-after-kafue.jpg" width="640" height="1004" loading="lazy" alt="Telegram reply from the TerraWatch bot. The cross is on the Kafue River, the water measured is outlined in blue, and the reading says about the same as a year ago, muddiness index minus 0.10 a year ago and minus 0.09 now, about 101 hectares of water.">
+    <figcaption>4 December 2026. The cross is on the Kafue River, the water measured is outlined in blue, the colours are natural and the reading makes sense: muddiness -0.10 a year ago and -0.09 now, about 101 ha of river.</figcaption>
+  </figure>
+  <p>The same day I added three things a real monitoring service needs:</p>
+  <ul>
+    <li><strong>Compare like with like.</strong> Rivers are muddier and wider in the rainy season, so the bot compares the same weeks of the last three years and checks the rainfall in the month before each set of images.</li>
+    <li><strong>A confidence score from 0 to 100.</strong> More points for more clear water, more images and more past years; fewer points for small patches, patchy readings and unusually wet weeks.</li>
+    <li><strong>Alert levels instead of verdicts.</strong> INVESTIGATE (unusual, worth checking on the ground), WATCH (check again in two to four weeks) or NO UNUSUAL CHANGE.</li>
+  </ul>
+  <p>On live data, the Kafue River at Kafue town and Mindolo Dam in Kitwe both come back "no unusual change" with high confidence (100 and 90). A narrow, tree-lined stretch of the Kafue near Kitwe, where only a tiny patch of water is visible, comes back as WATCH with low confidence (38) instead of a false alarm.</p>
+
+  <h2>What I learned</h2>
+  <ul>
+    <li>A number outside the possible range is a bug, not a finding. The -1628 was the clue that led to the real problem.</li>
+    <li>Test with real places on a real phone. Every one of these bugs passed my automated tests and only showed up on real data.</li>
+    <li>For the people this is built for, saying "I'm not sure" is worth more than a confident wrong answer.</li>
+  </ul>
+
+  <h2>Known limits</h2>
+  <ul>
+    <li>Satellites see colour, not chemistry. Acid and dissolved metals are invisible from space and need a water test kit or a lab.</li>
+    <li>Pixels are 10 m wide, so streams narrower than about 30 m are hard to see.</li>
+    <li>Cloud in the rainy season leaves fewer clear images.</li>
+    <li>The licence check is only as good as the licence data. I have written to the Ministry of Mines for the official licence boundaries.</li>
+  </ul>
+
+  <h2>What's next</h2>
+  <p>Moving the bot to an always-on server so replies take seconds, loading the official mining licence boundaries, and checking flagged sites on the ground with water samples so the thresholds are tuned on real evidence.</p>
+  <p>Built with Python, Sentinel-2 and Sentinel-1 satellite data, OpenStreetMap, Open-Meteo weather history, FastAPI, SQLite, Leaflet, GitHub Actions and the Telegram and WhatsApp APIs.</p>
+
+  <div class="cta">
+    <p>The code is private for now. If you work in mining, water or environmental monitoring in Zambia and would like a demo, email me at <a href="mailto:aubrey@aubreylubasi.dev">aubrey@aubreylubasi.dev</a>.</p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">© 2026 Aubrey Lubasi · <a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms of use</a></div>
+</footer>
+</body>
+</html>

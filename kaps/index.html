@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kaps Tours and Safaris</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Kaps Tours and Safaris">
+<meta property="og:description" content="Guided Namibia tours from Walvis Bay. Sample website design by Aubrey Lubasi.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aubreylubasi.dev/kaps/">
+<meta property="og:image" content="https://aubreylubasi.dev/kaps/preview.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Guided Namibia tours from Walvis Bay: Sandwich Harbour by 4x4, dolphin and seal cruises, quad biking at Dune 7 and safaris to Etosha.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23083f49'/%3E%3Cpath d='M2 26C9 24 12 10 18 8c2 6 6 14 12 18z' fill='%23e2703a'/%3E%3Cpath d='M18 8c-1 7-5 14-9 18h21C24 22 20 14 18 8z' fill='%23a83c22'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#06262d);--ink:light-dark(#0c2b31,#eaf4f3);--soft:light-dark(#4a6469,#a9c3c5);--line:light-dark(#d3dfdf,#1d4a53);--sand:light-dark(#ffe3c4,#123a43);--sea:#083f49;--dune:#c9502b;--pink:light-dark(#d92d5b,#ff7f9f);--field:light-dark(#fff,#0b323a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;font-weight:700;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:22px}p{margin:0;max-width:62ch}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,92px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:6px;border:0;background:#d92d5b;color:#fff;font:600 16px/1.2 Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#b91f4a}.btn.alt{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid #ff9d5c;outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.note{background:#ffe3c4;color:#3b1a0d;font-size:14px;padding:8px max(5vw,16px);text-align:center}
+header{position:sticky;top:0;z-index:9;background:#083f49;color:#fff;padding:0 max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:22px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px/1.05 Gabarito,sans-serif;text-decoration:none;margin-right:auto}
+.logo svg{width:38px;flex:none}
+nav{display:flex;gap:20px}nav a{text-decoration:none;font-weight:500;font-size:16px;padding:12px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+#menu{display:none;background:none;border:0;color:#fff;font:600 16px Figtree,sans-serif;min-height:44px;padding:0 6px;cursor:pointer}
+@media(max-width:980px){#menu{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;background:#083f49;flex-direction:column;gap:0;padding:4px max(5vw,16px) 18px}nav.open{display:flex}nav a{border-top:1px solid #1f5a64;padding:13px 0}}
+@media(max-width:420px){header .btn{display:none}}
+</style>
+<p class="note" style="max-width:none">Sample design prepared for Kaps Tours and Safaris by Aubrey Lubasi. This is a preview, not the official website.</p>
+<header><div class="in">
+  <a class="logo" href="#home"><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="19" fill="#ffb27a"/><path d="M1 25c8-1 13-14 19-16 3 7 8 13 17 16A19 19 0 0 1 1 25z" fill="#e2703a"/><path d="M20 9c-1 8-6 15-12 18l29-2C28 22 23 16 20 9z" fill="#a83c22"/></svg>Kaps Tours<br>and Safaris</a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav"><a href="#trips">Trips</a><a href="#ways">Ways to travel</a><a href="#map">Places</a><a href="#transfers">Transfers</a><a href="#season">When to go</a><a href="#about">About</a></nav>
+  <a class="btn" href="#book">Book a trip</a>
+</div></header>
+
+<main id="site">
+<style>
+.hero{position:relative;background:#f9b98a;color:#0c2b31;overflow:hidden}
+.hero .txt{position:relative;z-index:2;padding:clamp(34px,5vw,64px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(36px,5.6vw,64px);max-width:13em}
+.hero p{margin:14px 0 22px;font-size:18px;max-width:34em}
+.hero .go{display:flex;flex-wrap:wrap;gap:12px}
+.hero>svg{display:block;width:100%;height:clamp(300px,43vw,560px);margin-top:clamp(-150px,-9vw,-20px)}
+@media(max-width:700px){.hero>svg{margin-top:0}}
+.boat{animation:b 7s ease-in-out infinite alternate}@keyframes b{to{transform:translate(-14px,4px)}}
+</style>
+<section class="hero" id="home">
+  <div class="txt"><div class="in">
+    <h1>Guided Namibia tours from Walvis Bay</h1>
+    <p>Drive the dunes to Sandwich Harbour, cruise with dolphins and seals, or head north to Etosha. Most trips collect you in Walvis Bay or Swakopmund.</p>
+    <div class="go"><a class="btn" href="#trips">See trips and prices</a><a class="btn alt" href="#book">Plan my trip</a></div>
+  </div></div>
+  <svg viewBox="0 0 1400 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Red dunes running down to the Atlantic, with a 4x4 on the beach, flamingos in the shallows and a catamaran offshore">
+    <defs>
+      <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9b98a"/><stop offset="1" stop-color="#ffe0b8"/></linearGradient>
+      <linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f97a0"/><stop offset="1" stop-color="#083f49"/></linearGradient>
+      <linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d8602f"/></linearGradient>
+      <linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a83c22"/><stop offset="1" stop-color="#7d2a1b"/></linearGradient>
+      <g id="fl"><path d="M0 0v44M9 0l-2 22 5 22" fill="none" stroke="#c93a63" stroke-width="2.6"/><path d="M-16-6c6-15 30-15 36 0-8 9-28 11-36 0z" fill="#ff8fab"/><path d="M4-4c8-4 14-3 19 2-7 5-14 5-19-2z" fill="#d92d5b"/><path d="M-12-8c-14-8 2-24-8-36-5-6-13-2-12 5" fill="none" stroke="#ff8fab" stroke-width="5.5" stroke-linecap="round"/><path d="M-34-41l-3 9 6-3z" fill="#2a1a20"/></g>
+    </defs>
+    <rect width="1400" height="560" fill="url(#sk)"/>
+    <circle cx="470" cy="215" r="58" fill="#fff3dc"/>
+    <path d="M1400 230C1290 214 1200 150 1110 146 1010 142 930 236 760 262L620 276H1400z" fill="#eea26e"/>
+    <path d="M0 270H1400V560H0z" fill="url(#se)"/>
+    <path d="M400 290h150M380 304h190M420 320h110M405 338h150" stroke="#ffe9c9" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+    <g class="boat"><path d="M196 330h120l-12 16H210z" fill="#fff"/><path d="M214 346h22l-4 8h-14zM282 346h22l-6 8h-12z" fill="#cfdfe0"/><path d="M252 326V226c34 24 48 62 50 100z" fill="#fff"/><path d="M246 326V246c-20 22-32 50-36 80z" fill="#ffe0b8"/><path d="M170 358c50 8 120 8 176 0" stroke="#bfe0e0" stroke-width="3" fill="none"/></g>
+    <path d="M1400 560V120C1290 150 1230 60 1130 44 1060 130 960 250 640 380 560 412 500 440 470 560z" fill="url(#d1)"/>
+    <path d="M1130 44C1120 170 1010 250 960 330 900 420 940 500 900 560H1400V120C1290 150 1230 60 1130 44z" fill="url(#d2)"/>
+    <path d="M1130 44c-70 86-170 206-490 336" fill="none" stroke="#ffc58f" stroke-width="4"/>
+    <path d="M720 420c60-16 110-42 150-78M690 456c80-14 140-46 190-88M700 496c70-10 130-34 172-70" stroke="#c9502b" stroke-width="3" fill="none" opacity=".6"/>
+    <path d="M470 560c18-92 66-130 170-180-60 60-70 110-60 180z" fill="#ffd9a8"/>
+    <path d="M470 560c18-92 66-130 170-180-86 44-150 80-196 180z" fill="#e9f6f3"/>
+    <g transform="translate(650 440)"><ellipse cx="62" cy="64" rx="84" ry="7" fill="#8d3a20" opacity=".5"/><path d="M-8 54V28l34-4 16-26h78v56z" fill="#fff"/><path d="M34 24L45 5h20v19zM71 5h20v19H71zM97 5h17v19H97z" fill="#1c5a64"/><path d="M118 14h9v24h-9z" fill="#0c2b31"/><path d="M-8 43h128v11H-8z" fill="#cdd9d8"/><path d="M46-9h70v5H46z" fill="#0c2b31"/><circle cx="20" cy="53" r="16" fill="#0c2b31"/><circle cx="20" cy="53" r="6" fill="#cdd9d8"/><circle cx="94" cy="53" r="16" fill="#0c2b31"/><circle cx="94" cy="53" r="6" fill="#cdd9d8"/></g>
+    <use href="#fl" transform="translate(300 484) scale(1.25)"/><use href="#fl" transform="translate(376 470) scale(-.95 .95)"/><use href="#fl" transform="translate(214 468) scale(.9)"/><use href="#fl" transform="translate(428 500) scale(.8)"/>
+  </svg>
+</section>
+
+<style>
+.lead{display:grid;gap:12px;margin-bottom:34px}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}
+.trip{display:flex;flex-direction:column}.trip svg,.trip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.trip .top{display:flex;justify-content:space-between;gap:16px;align-items:start;margin:16px 0 6px}
+.trip b{flex:none;font:700 26px/1 Gabarito,sans-serif;white-space:nowrap;text-align:right}.trip b small{display:block;font:500 14px/1.4 Figtree,sans-serif;color:var(--soft)}
+.trip .meta{color:var(--soft);font-size:16px;margin-bottom:8px}.trip .btn{margin-top:16px;align-self:start}
+.btn.on{background:#083f49;color:#fff;box-shadow:none}:root[data-theme=dark] .btn.on{background:#1f6470}
+.more{margin-top:64px}.more h3{font-size:28px;margin-bottom:6px}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+.fil button{min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:none;color:inherit;font:500 16px Figtree,sans-serif;cursor:pointer}
+.fil [aria-pressed=true]{background:#083f49;color:#fff;border-color:#083f49}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;align-content:center;border-top:1px solid var(--line);padding:16px 0}
+.row p{color:var(--soft);font-size:16px;grid-column:1}.row h4{margin:0;font:600 19px/1.25 Gabarito,sans-serif}.row .btn{grid-row:1/3;grid-column:2}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}
+@media(max-width:760px){.four,.list{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="trips"><div class="in">
+  <div class="lead"><h2>Day trips on the coast and in the dunes</h2><p>Prices are per person and include transport and the guided activity. Accommodation is booked separately.</p></div>
+  <div class="four" id="four"></div>
+  <div class="more"><h3>Further afield, priced to your group</h3><p>Send your dates and group size and Kaps will quote you a price.</p>
+    <div class="fil" id="fil" role="group" aria-label="Filter by region"></div><div class="list" id="list"></div></div>
+</div></section>
+
+<style>
+#ways{background:var(--sand)}
+.wy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:30px}.wy div{border-top:2px solid var(--ink);padding:18px 0 30px;display:flex;flex-direction:column}.wy h3{margin-bottom:6px}
+.wy button{margin-top:auto;align-self:start;background:none;border:0;padding:12px 0 0;min-height:44px;color:var(--pink);font:600 16px Figtree,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(max-width:860px){.wy{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.wy{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ways"><div class="in"><h2>Choose how you want to travel</h2><p style="margin-top:12px">Every longer trip is planned around your dates, your group and what you want to see.</p><div class="wy" id="wy"></div></div></section>
+
+<style>
+#map{background:#083f49;color:#fff}
+.mp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.mp svg{width:100%;height:auto;display:block}
+.pin{cursor:pointer}.pin circle{fill:#ffe3c4;stroke:#083f49;stroke-width:2}.pin text{font:600 14px Figtree,sans-serif;fill:#3b1206}.pin.sea text{fill:#fff}#map svg{overflow:visible}@media(max-width:600px){.pin text{font-size:19px}}
+.pin.on circle.dot{fill:#ff4d7d;stroke:#fff;r:9px}.pin:focus-visible{outline:none}.pin:focus-visible circle.dot{stroke:#fff;stroke-width:4}
+.card{margin-top:24px;padding:24px;background:#0f5561;border-radius:8px;min-height:230px}.card h3{font-size:28px;margin-bottom:8px}.card ul{margin:14px 0 0;padding:0;list-style:none}.card li{border-top:1px solid #2f7480;padding:11px 0;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.card button{background:none;border:0;color:#ffb8ca;font:600 16px Figtree,sans-serif;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+@media(max-width:820px){.mp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="map"><div class="in mp">
+  <svg viewBox="-62 -22 600 522" aria-label="Map of Namibia with the places Kaps visits">
+    <path fill="#e2703a" d="M446.4 37.6L454.4 36L461.9 34.4L470.6 32.8L477.7 31.6L496.5 32.7L503.8 33.7L506.3 34.7L509.6 37.3L515.9 43.7L503 44.8L498.6 46.6L488.9 54.1L486.9 53.1L484.6 51.6L478.4 53L474.1 55.1L469.5 58.2L465.6 61.2L458.3 68.9L456.3 70L453.9 70.1L453.1 67.5L449.4 61.2L443.4 53.1L440.4 52L436.1 52.4L423.3 54.7L412.4 56.7L395.9 59.9L378.1 62.6L367 64.3L357.6 64.8L357.7 210.5L352 212L320.7 212L320.8 470L317 470L309.4 472.2L304.5 475L302.4 478.4L299.6 480.6L296.1 481.3L294.6 483.1L295 485.9L293.7 488.1L290.5 489.5L285.5 489.1L278.5 486.8L269.8 486.2L259.1 487.5L251.4 486.8L246.7 484.5L241.7 483.1L236.5 482.7L233.4 481.7L227.2 480L226 476.8L225.3 474.5L223.5 472L224.7 468.6L224.9 466.1L223.9 462.8L222.1 461.1L219.7 461.2L217.6 457.3L216.1 455.3L212.7 453.2L208.2 454.8L206 457.1L204.8 460.7L203.6 462.6L203.1 465.7L201.6 470.1L199.1 470.6L196.9 471.5L191.7 474.9L190.2 476.7L186.1 473.4L174 461.3L169.7 458.1L163.3 450.7L149.4 427.5L147.4 423L144.7 411.8L141.6 403.5L141.2 398.7L142.7 396L141.9 392.3L140.3 389.1L135.5 384.8L134.2 370.3L131 361L131.7 353.4L130.2 346.4L130.1 341.8L130.7 333.3L128.2 323.5L123 313.9L118.4 300.1L117.7 294L118.1 277.7L117.3 271.1L117.3 263.2L115.4 255.1L114.6 250.7L116 247.2L118.1 248.9L119 244.2L119.2 240.1L116.9 230L111.7 219.6L98.8 202.7L95.6 196.3L93.9 190.9L79.5 168.7L73.4 153L69 139.4L64.3 133.1L42.8 89.1L38 82.1L29.4 73.7L27.4 70.8L24 62.8L17.6 52.1L16.1 42.1L15.5 30.7L16.3 22L22.3 21L26.4 18.7L30.2 18.6L33.7 20.4L37.6 20.5L46.1 20.5L50.1 18.4L54.9 16.3L57.6 14.5L61.4 12.6L66.6 10.7L69.4 10.9L73 11.6L77.8 12.3L80.4 13.6L83.6 17.6L88.4 21.3L92.1 23.5L96.3 26.4L99.3 28.2L108.1 27.9L115.2 27.5L122.6 27.5L241.6 27.7L262.3 28L264.6 29L269.4 34.8L274.1 40.1L278.1 42.6L282.9 44.2L287.3 44.7L291.6 44.4L298.5 45L308.2 46.7L318.3 47.3L328.7 46.5L336 47.5L340.3 50.1L344.7 51.9L349 52.8L355 52.2L362.6 50.3L369.1 50.5L372.1 52L385 49.9L394 48.2L407.5 45.5L418.5 43.3L434.9 40L446.4 37.6Z"/>
+    <g id="pins"></g>
+  </svg>
+  <div><h2>Where Kaps can take you</h2><p style="margin-top:12px">Tap a place on the map to see the trips that go there.</p><div class="card" id="place" aria-live="polite"></div></div>
+</div></section>
+
+<style>
+#transfers{background:#e2703a;color:#2a0f06}
+.tr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px clamp(28px,6vw,90px);align-items:center}
+.big{font:700 clamp(58px,9vw,112px)/.95 Gabarito,sans-serif}.big+p{font-weight:600;margin-top:8px}
+.tr ul{margin:18px 0 0;padding:0;list-style:none}.tr li{border-top:1px solid #a84a20;padding:12px 0;font-weight:500}
+.tr .btn{background:#2a0f06;margin-top:22px}.tr .btn:hover{background:#000}
+@media(max-width:760px){.tr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="transfers"><div class="in tr">
+  <div><h2>Airport and hotel transfers at one fixed rate</h2><p style="margin-top:14px">Your driver meets you at arrivals, helps with your luggage and has refreshments in the car. Cross-border transfers from South Africa, Botswana and Zambia can also be arranged.</p>
+  <button class="btn" data-add="transfer">Add a transfer to my trip</button></div>
+  <div><div class="big">N$385</div><p>Pick-up from</p><ul><li>Walvis Bay International Airport</li><li>Hosea Kutako International Airport, Windhoek</li><li>Eros Airport, Windhoek</li></ul></div>
+</div></section>
+
+<style>
+.yr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin:30px 0 26px;border-radius:8px;overflow:hidden}
+.yr div{padding:26px 0 12px;text-align:center;font-weight:600;font-size:clamp(13px,1.6vw,17px);background:#1b7f7a;color:#fff}.yr .dry{background:#ffb27a;color:#3b1206;padding-top:56px}.yr{align-items:end}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}.two h3{margin-bottom:6px}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="season"><div class="in">
+  <h2>Go in the dry months for wildlife</h2>
+  <div class="yr" id="yr" aria-hidden="true"></div>
+  <div class="two"><div><h3>May to October, dry season</h3><p>The best months for seeing animals, because they gather at the waterholes. Book early.</p></div><div><h3>November to April, green season</h3><p>Quieter roads, greener country and fewer visitors, with some rain inland.</p></div></div>
+</div></section>
+
+<style>
+#book{background:var(--sand)}
+.bk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px clamp(28px,5vw,64px);align-items:start;margin-top:28px}
+fieldset{border:0;padding:0;margin:0 0 22px}legend,.f label{font-weight:600;padding:0;margin-bottom:8px;display:block}
+.ck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.ck label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-size:16px;line-height:1.25}.ck input{width:20px;height:20px;flex:none;accent-color:#d92d5b}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}.f input,.f select,.f textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid light-dark(#a08a75,#3a6a73);border-radius:6px;background:var(--field);color:var(--ink);font:400 16px Figtree,sans-serif}
+.wide{grid-column:1/-1}
+.sum{background:#083f49;color:#fff;border-radius:8px;padding:26px;position:sticky;top:84px}
+.sum pre{white-space:pre-wrap;font:400 16px/1.5 Figtree,sans-serif;margin:14px 0 18px;overflow-wrap:anywhere}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid #2f7480;padding-top:14px}.tot b{font:700 34px/1 Gabarito,sans-serif}
+.sum small{display:block;font-size:14px;color:#bfdcdd;margin:6px 0 18px}.sum .btn{width:100%;margin-bottom:10px}
+@media(max-width:820px){.bk{grid-template-columns:minmax(0,1fr)}.sum{position:static}}@media(max-width:520px){.ck,.g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="book"><div class="in">
+  <h2>Send a booking request</h2><p style="margin-top:12px">Choose your trips and dates. Your request opens in WhatsApp ready to send, and Kaps replies to confirm availability. Nothing is charged here.</p>
+  <form class="bk" id="form"><div>
+    <fieldset><legend>Trips you want</legend><div class="ck" id="ck"></div></fieldset>
+    <div class="g">
+      <div class="f"><label for="name">Your name</label><input id="name" autocomplete="name"></div>
+      <div class="f"><label for="date">First day</label><input id="date" type="date"></div>
+      <div class="f"><label for="people">People</label><input id="people" type="number" min="1" max="60" value="2" inputmode="numeric"></div>
+      <div class="f"><label for="pick">Pick-up</label><select id="pick"><option>Walvis Bay</option><option>Swakopmund</option><option>Windhoek</option><option>An airport</option><option>Not sure yet</option></select></div>
+      <div class="f wide"><label for="style">Type of trip</label><select id="style"></select></div>
+      <div class="f wide"><label for="msg">Anything else</label><textarea id="msg" rows="3" placeholder="Hotel name, children's ages, places you want to see"></textarea></div>
+    </div></div>
+    <aside class="sum"><h3>Your request</h3><pre id="pre"></pre>
+      <div class="tot"><span>Estimate from</span><b id="tot"></b></div><small id="tn"></small>
+      <a class="btn" id="wa" href="https://wa.me/264814102746" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <button class="btn alt" type="button" id="copy">Copy the request</button>
+      <small style="margin-bottom:0">Or email it to info@kapstoursandsafaris.com</small></aside>
+  </form>
+</div></section>
+
+<style>
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 56px;margin-top:30px}.qa h3{margin-bottom:6px}
+#about{background:#083f49;color:#fff}.ab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px clamp(28px,6vw,90px)}
+.ab dl{margin:0}.ab dt{color:#a9d0d2;font-size:15px;margin-top:16px}.ab dt:first-child{margin-top:0}.ab dd{margin:0;font:600 20px/1.35 Gabarito,sans-serif;overflow-wrap:anywhere}
+footer{background:#052a31;color:#d5e6e6;padding:28px max(5vw,16px);font-size:16px}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}footer a{padding:10px 0}footer span{margin-right:auto}
+@media(max-width:760px){.qa,.ab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="faq"><div class="in"><h2>Before you book</h2><div class="qa">
+  <div><h3>How far ahead should I book?</h3><p>At least 3 days before your trip. In the dry season, earlier is safer.</p></div>
+  <div><h3>How do I pay?</h3><p>By bank transfer, once Kaps has confirmed your dates and price.</p></div>
+  <div><h3>Can children come?</h3><p>On the catamaran cruise, children aged 4 to 12 are welcome with an adult. For other trips, put their ages in your request.</p></div>
+  <div><h3>Can you help me find a place to stay?</h3><p>Yes. Kaps can suggest guesthouses through to luxury lodges near your trips.</p></div>
+</div></div></section>
+<section class="band" id="about"><div class="in ab">
+  <div><h2>A Walvis Bay company that knows this coast</h2><p style="margin-top:16px">Kaps Tours and Safaris runs day trips, private tours and multi-day safaris across Namibia for local, SADC and international visitors. The office is in Walvis Bay, close to the lagoon, the harbour and the road to Sandwich Harbour.</p><p style="margin-top:14px">Travel as a family, a couple or a group. Tell Kaps what you want to see and the trip is planned around you.</p></div>
+  <dl><dt>WhatsApp</dt><dd><a href="https://wa.me/264814102746" target="_blank" rel="noopener">+264 81 410 2746</a></dd><dt>Phone</dt><dd>+264 81 770 9163<br>+264 64 221 783</dd><dt>Email</dt><dd>info@kapstoursandsafaris.com</dd><dt>Office</dt><dd>Unit 4, PwC Building, Theo-Ben Gurirab, Walvis Bay, Namibia</dd></dl>
+</div></section>
+</main>
+
+<style>.legal{max-width:760px;margin:auto}.legal h3{margin:30px 0 6px}.legal .d{background:var(--sand);padding:14px 16px;border-radius:6px;margin:20px 0}</style>
+<main id="terms" class="band" hidden><div class="legal"><h2>Terms and conditions</h2><p class="d">Draft for Kaps Tours and Safaris to check and approve before the site goes live.</p>
+<h3>Booking requests</h3><p>A request sent from this site is not a confirmed booking. Your trip is confirmed when Kaps Tours and Safaris agrees the date and price with you.</p>
+<h3>Prices</h3><p>Prices shown are starting prices per person in Namibian dollars. They include transport and the guided activity unless stated otherwise. Accommodation, personal expenses and tips are not included.</p>
+<h3>Payment</h3><p>Payment is by bank transfer using details sent to you by Kaps Tours and Safaris after confirmation.</p>
+<h3>Cancellation</h3><p>Refunds are made less a 20% fee, within the cancellation period confirmed with your booking.</p>
+<h3>Weather and safety</h3><p>Trips depend on tides, weather and road conditions. The guide may change the route or postpone a trip to keep everyone safe.</p>
+<p style="margin-top:30px"><a href="#home">Back to the website</a></p></div></main>
+<main id="privacy" class="band" hidden><div class="legal"><h2>Privacy policy</h2><p class="d">Draft for Kaps Tours and Safaris to check and approve before the site goes live.</p>
+<h3>What we collect</h3><p>Only what you put in your booking request: your name, dates, group size, pick-up place and message, and the number or email you send it from.</p>
+<h3>How we use it</h3><p>To reply to you, arrange your trip and keep a record of your booking. We do not sell your details.</p>
+<h3>Who sees it</h3><p>Kaps staff, and partners who need it to run your trip, such as a boat operator or lodge. Requests sent by WhatsApp are also covered by WhatsApp's own privacy policy.</p>
+<h3>Your choices</h3><p>Email info@kapstoursandsafaris.com to see, correct or delete the details we hold about you.</p>
+<p style="margin-top:30px"><a href="#home">Back to the website</a></p></div></main>
+
+<footer><div class="in"><span>Kaps Tours and Safaris, Walvis Bay</span><a href="https://www.facebook.com/kapstoursandsafaris" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/kapstoursandsafaris_" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@kapsandsafaris" target="_blank" rel="noopener">TikTok</a><a href="#terms">Terms and conditions</a><a href="#privacy">Privacy policy</a></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// Illustrations stand in for photos. To use a real photo, set photo:'file.jpg' on a trip below.
+const art={
+sandwich:'<rect width="640" height="360" fill="#ffd3a1"/><path d="M0 150h640v210H0z" fill="#1f828c"/><path d="M0 240c120-12 260 10 400 0v120H0z" fill="#0f5a65"/><path d="M640 20C540 40 470 60 410 130 340 220 250 270 190 360h450z" fill="#e87a40"/><path d="M640 20C560 60 520 170 470 230c-40 50-50 90-60 130h230z" fill="#9c3720"/><path d="M190 360c60-90 150-140 220-230-50 90-90 150-120 230z" fill="#ffe0b8"/><g transform="translate(330 262) scale(.8)"><path d="M-8 54V28l34-4 16-26h78v56z" fill="#fff"/><path d="M34 24L45 5h20v19zM71 5h20v19H71zM97 5h17v19H97z" fill="#1c5a64"/><path d="M118 14h9v24h-9z" fill="#0c2b31"/><circle cx="20" cy="53" r="16" fill="#0c2b31"/><circle cx="94" cy="53" r="16" fill="#0c2b31"/></g>',
+cruise:'<rect width="640" height="360" fill="#bfe7e6"/><circle cx="520" cy="80" r="38" fill="#fff3dc"/><path d="M0 170h640v190H0z" fill="#1f8f98"/><path d="M0 250c110-16 210 14 330 0s210-10 310 4v106H0z" fill="#0b5661"/><path d="M330 196h190l-20 28H352z" fill="#fff"/><path d="M420 190V40c56 34 80 92 84 150z" fill="#fff"/><path d="M410 190V72c-32 32-50 76-56 118z" fill="#ffb27a"/><path d="M186 176c0-22 18-38 40-42-6 16-4 32 8 46z" fill="#26424b"/><path d="M62 238c6-6 20-10 30-12 36-58 126-74 204-26l46-14-20 30c8 14 14 26 12 40-22-4-36-16-42-32-62-22-122-10-164 20-20 10-46 10-66-6z" fill="#33505a"/><path d="M78 240c56 0 96-28 150-28-40 6-70 18-100 34-20 8-38 4-50-6z" fill="#d5e6e6"/><path d="M160 232c-2 22 12 40 34 46-6-16-6-32 4-48z" fill="#26424b"/><circle cx="112" cy="222" r="4" fill="#06262d"/>',
+quad:'<rect width="640" height="360" fill="#ffc48e"/><circle cx="110" cy="90" r="42" fill="#fff0d6"/><path d="M0 230c130-20 190-120 300-130 90 60 210 110 340 110v150H0z" fill="#efa066"/><path d="M0 360V290C160 300 300 150 420 120c60 90 140 130 220 150v90z" fill="#dd6632"/><path d="M420 120c-10 100-90 170-110 240h330v-90C560 250 480 210 420 120z" fill="#8f301d"/><g transform="translate(196 196) rotate(-16)"><path d="M10 40h100l12 18H0z" fill="#d92d5b"/><path d="M84 40l10-24" stroke="#0c2b31" stroke-width="6"/><circle cx="16" cy="64" r="19" fill="#0c2b31"/><circle cx="16" cy="64" r="7" fill="#ffc48e"/><circle cx="104" cy="64" r="19" fill="#0c2b31"/><circle cx="104" cy="64" r="7" fill="#ffc48e"/><path d="M36 40c0-26 8-40 24-42l14 6 22 14-4 8-26-8-6 22z" fill="#083f49"/><circle cx="66" cy="-14" r="13" fill="#fff"/></g><path d="M20 330c60-6 100-22 140-46" stroke="#b34a24" stroke-width="7" fill="none"/>',
+seals:'<rect width="640" height="360" fill="#cfe6e2"/><path d="M0 120h640v130H0z" fill="#2a8b94"/><path d="M0 200c70-24 120 10 190-4s130-8 200 2 170-14 250 4v60H0z" fill="#e9f6f3"/><path d="M0 232c140-30 420-20 640 6v122H0z" fill="#d9a77a"/><path d="M0 300c180-30 380-10 640 0v60H0z" fill="#b97f56"/><g fill="#4b3227"><path d="M90 316c10-60 30-110 66-128 18-6 30 4 28 18-10 8-10 20-4 34 16 30 70 46 120 62l24 18-44-2H100z"/><path d="M400 306c6-44 22-80 48-92 14-4 22 4 20 14-8 6-6 16-2 26 12 22 50 34 88 46l18 12H410z"/></g><path d="M170 214l24-4M168 220l22 4M456 234l18-2" stroke="#efe2d4" stroke-width="2"/><circle cx="164" cy="200" r="4" fill="#fff"/><circle cx="452" cy="223" r="3" fill="#fff"/><g fill="#7a5844"><path d="M250 268c30-22 70-14 100 0z"/><path d="M560 262c20-16 50-12 80 0z"/></g>'};
+const trips=[
+{id:'sandwich',n:'Sandwich Harbour by 4x4',p:3900,t:'Half day',w:'Walvis Bay',pl:['sandwich','walvis'],d:'Drive over the dunes to where the sand drops into the Atlantic. An experienced driver handles the off-road part, with photo stops and bottled water on the way.'},
+{id:'cruise',n:'Dolphin and seal catamaran cruise',p:2500,t:'Check in 08:30, back about 12:30',w:'Walvis Bay Harbour',pl:['walvis'],d:'Look for dolphins and seals in the bay with a professional guide. Light refreshments and safety gear are included. Bring a windbreaker.'},
+{id:'quad',n:'Quad biking at Dune 7',p:750,t:'30 minutes to 2 hours',w:'Near Walvis Bay',pl:['walvis'],d:'Ride the sand around Dune 7, just outside Walvis Bay. Choose a short ride or a longer one.'},
+{id:'seals',n:'Cape Cross seal colony',p:3500,t:'4 hours',w:'North of Swakopmund',pl:['cross','swakop'],d:'Travel up the coast to one of the biggest Cape fur seal colonies and see the animals up close on the shore.'},
+{id:'wreck',n:'Skeleton Coast shipwreck tour',r:'Coast and north-west',pl:['skeleton'],d:'Wrecks and wild beaches along the Skeleton Coast.'},
+{id:'etosha',n:'Etosha wildlife safari',r:'North and Zambezi',pl:['etosha'],d:'Game drives around the waterholes of Etosha National Park.'},
+{id:'dune45',n:'Dune 45 sunrise climb',r:'Desert and south',t:'3 hours',pl:['sossus'],d:'Climb before dawn and watch the light reach the dunes.'},
+{id:'sesriem',n:'Sesriem Canyon guided walk',r:'Desert and south',pl:['sossus'],d:'Walk between the canyon walls near Sossusvlei.'},
+{id:'city',n:'Christuskirche and Windhoek landmarks',r:'Windhoek',t:'3 hours',pl:['windhoek'],d:'A guided tour of the capital and its best known buildings.'},
+{id:'brand',n:'Brandberg Mountain hike',r:'Coast and north-west',t:'Full day',pl:['brandberg'],d:"A day's hiking on Namibia's highest mountain."},
+{id:'epupa',n:'Epupa Falls scenic tour',r:'Coast and north-west',t:'6 hours',pl:['epupa'],d:'Waterfalls on the Kunene River, on the Angolan border.'},
+{id:'bwab',n:'Bwabwata National Park safari',r:'North and Zambezi',t:'Full day',pl:['bwabwata'],d:'River country and wildlife in the north-east.'},
+{id:'fish',n:'Zambezi River fishing',r:'North and Zambezi',t:'Half day',pl:['zambezi'],d:'A guided fishing trip on the Zambezi.'},
+{id:'aiais',n:'Ai-Ais hot springs',r:'Desert and south',t:'Full day',pl:['aiais'],d:'A slow day in the hot springs of the far south.'}];
+const ways=[['Group guided tour','Day trips for families, friends and larger groups, with one guide and one plan.'],['Luxury private tour','Your own driver and vehicle, a route built around you, and help choosing premium lodges.'],['Family trip','Shorter drives and activities that suit the children coming with you.'],['Romantic and honeymoon','Quiet places, sunrise dunes and time on the water for two.'],['Camping and overland safari','Several days on the road through the desert, the coast and the game parks.'],['Hiking and trekking','Dunes, canyons and mountains on foot with a guide.']];
+const extra={id:'transfer',n:'Airport or hotel transfer'};
+const places={walvis:['Walvis Bay',118.4,250.3,'l'],swakop:['Swakopmund',119.3,232,'l'],sandwich:['Sandwich Harbour',117.5,271,'r'],cross:['Cape Cross',97.9,202.8,'l'],sossus:['Sossusvlei',147.5,321.2,'r'],windhoek:['Windhoek',213.6,234.4,'r'],etosha:['Etosha',170.7,92,'r'],epupa:['Epupa Falls',72.1,18,'l0'],brandberg:['Brandberg',121.2,178,'r'],aiais:['Ai-Ais',228.8,448.8,'r'],bwabwata:['Bwabwata',384.3,56,'d'],zambezi:['Zambezi River',474,38,'u'],skeleton:['Skeleton Coast',62.8,128,'l']};
+const about={walvis:'Home of Kaps, with the lagoon, the harbour and Dune 7 close by.',swakop:'Seaside town and a pick-up point for most trips.',sandwich:'Dunes on one side, ocean on the other.',cross:'A large Cape fur seal colony on the coast.',sossus:"Namibia's famous red dunes.",windhoek:'The capital city.',etosha:"Namibia's best known game park.",epupa:'Falls on the Kunene River.',brandberg:"Namibia's highest mountain.",aiais:'Hot springs in the far south.',bwabwata:'River and wildlife country in the north-east.',zambezi:'The river at the eastern tip of the country.',skeleton:'Fog, wrecks and empty beaches.'};
+const money=n=>'N$'+n.toLocaleString('en-US'), by=id=>[...trips,extra].find(t=>t.id===id);
+let S={picks:['sandwich'],region:'All',place:'sandwich',name:'',date:'',people:'2',pick:'Walvis Bay',style:'Day trips',msg:''};
+const btn=(id,k='')=>`<button type="button" class="btn ${k}" data-add="${id}"></button>`;
+$('four').innerHTML=trips.filter(t=>t.p).map(t=>`<article class="trip">${t.photo?`<img src="${t.photo}" alt="${t.n}">`:`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[t.id]}</svg>`}<div class="top"><h3>${t.n}</h3><b>${money(t.p)}<small>from, per person</small></b></div><p class="meta">${t.t}. ${t.w}.</p><p>${t.d}</p>${btn(t.id)}</article>`).join('');
+$('yr').innerHTML='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ').map((m,i)=>`<div class="${i>3&&i<10?'dry':''}">${m}</div>`).join('');
+$('wy').innerHTML=ways.map(([n,d])=>`<div><h3>${n}</h3><p>${d}</p><button type="button" data-w="${n}">Ask about this</button></div>`).join('');
+$('style').innerHTML=['Day trips',...ways.map(w=>w[0])].map(o=>`<option>${o}</option>`).join('');
+$('ck').innerHTML=[...trips,extra].map(t=>`<label><input type="checkbox" id="c-${t.id}" value="${t.id}"><span>${t.n}</span></label>`).join('');
+$('pins').innerHTML=Object.entries(places).map(([k,[n,x,y,s]])=>{const sea=s[0]==='l',a=s==='d'||s==='u'?`x="${x}" y="${y+(s==='d'?27:-14)}" text-anchor="middle"`:sea?`x="${x-11}" y="${y+(s==='l0'?-6:5)}" text-anchor="end"`:`x="${x+11}" y="${y+5}"`;return`<g class="pin ${sea||s==='d'||s==='u'?'sea':''}" tabindex="0" role="button" aria-label="${n}" data-p="${k}"><circle cx="${x}" cy="${y}" r="17" style="fill:transparent;stroke:none"/><circle class="dot" cx="${x}" cy="${y}" r="6"/><text ${a}>${n}</text></g>`}).join('');
+const regions=['All',...new Set(trips.filter(t=>t.r).map(t=>t.r))];
+function list(){
+ $('fil').innerHTML=regions.map((r,i)=>`<button type="button" id="r-${i}" data-r="${r}" aria-pressed="${r===S.region}">${r}</button>`).join('');
+ $('list').innerHTML=trips.filter(t=>t.r&&(S.region==='All'||t.r===S.region)).map(t=>`<div class="row"><h4>${t.n}</h4><p>${t.d}${t.t?` ${t.t}.`:''}</p>${btn(t.id,'alt')}</div>`).join('');
+}
+function place(){
+ document.querySelectorAll('.pin').forEach(g=>g.classList.toggle('on',g.dataset.p===S.place));
+ $('place').innerHTML=`<h3>${places[S.place][0]}</h3><p>${about[S.place]}</p><ul>${trips.filter(t=>t.pl.includes(S.place)).map(t=>`<li><span>${t.n}${t.p?`, from ${money(t.p)}`:''}</span><button type="button" data-add="${t.id}" data-s="1"></button></li>`).join('')}</ul>`;
+}
+function text(){
+ const L=['Hello Kaps Tours and Safaris, I would like to book:'];
+ S.picks.forEach(i=>L.push('- '+by(i).n)); if(!S.picks.length)L.push('- (please help me choose)');
+ L.push('','Type of trip: '+S.style);
+ if(S.date)L.push('First day: '+new Date(S.date+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric'}));
+ L.push('People: '+(S.people||1),'Pick-up: '+S.pick); if(S.msg.trim())L.push('Note: '+S.msg.trim()); if(S.name.trim())L.push('Name: '+S.name.trim());
+ return L.join('\n');
+}
+function draw(){
+ document.querySelectorAll('[data-add]').forEach(b=>{const on=S.picks.includes(b.dataset.add);if(b.dataset.s)b.textContent=on?'Added':'Add';else{b.classList.toggle('on',on);b.textContent=on?'Added to my trip':b.dataset.add==='transfer'?'Add a transfer to my trip':b.closest('.row')?'Add':'Add to my trip'}b.setAttribute('aria-pressed',on)});
+ document.querySelectorAll('#ck input').forEach(c=>c.checked=S.picks.includes(c.value));
+ const n=Math.max(1,parseInt(S.people)||1),sum=S.picks.reduce((a,i)=>a+(by(i).p||0),0)*n,q=S.picks.filter(i=>!by(i).p).length;
+ $('pre').textContent=text(); $('tot').textContent=sum?money(sum):'On request';
+ $('tn').textContent=sum?`For ${n} ${n===1?'person':'people'} on the priced day trips.${q?' Other items are quoted separately.':''}`:'Kaps will send you a price.';
+ $('wa').href='https://wa.me/264814102746?text='+encodeURIComponent(text());
+}
+function all(){list();place();for(const k of['name','date','people','pick','style','msg'])$(k).value=S[k];draw()}
+const save=()=>{try{sessionStorage.setItem('kaps-trip',JSON.stringify(S))}catch{}};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]'),r=e.target.closest('[data-r]'),p=e.target.closest('[data-p]');
+ if(a){const i=a.dataset.add;S.picks=S.picks.includes(i)?S.picks.filter(x=>x!==i):[...S.picks,i];draw();save()}
+ if(r){const id=r.id;S.region=r.dataset.r;list();draw();$(id).focus();save()}
+ const w=e.target.closest('[data-w]');if(w){S.style=w.dataset.w;$('style').value=S.style;draw();save();$('book').scrollIntoView()}
+ if(p){S.place=p.dataset.p;place();draw();save()}
+ if(e.target.closest('#nav a')){$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false)}
+});
+$('pins').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();S.place=e.target.closest('[data-p]').dataset.p;place();draw();save()}});
+$('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
+$('ck').onchange=e=>{const i=e.target.value;S.picks=e.target.checked?[...S.picks,i]:S.picks.filter(x=>x!==i);draw();save()};
+for(const k of['name','date','people','pick','style','msg'])$(k).addEventListener('input',e=>{S[k]=e.target.value;draw();save()});
+$('form').onsubmit=e=>e.preventDefault();
+$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(text())}catch{ok=false}$('copy').textContent=ok?'Copied':'Select the text above to copy';setTimeout(()=>$('copy').textContent='Copy the request',2200)};
+const now=new Date();$('date').min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+function route(){const h=location.hash.slice(1),l=h==='terms'||h==='privacy';$('site').hidden=l;$('terms').hidden=h!=='terms';$('privacy').hidden=h!=='privacy';if(l)scrollTo(0,0);else if(h)$(h)?.scrollIntoView()}
+addEventListener('hashchange',route);
+const start=d=>{if(d&&Array.isArray(d.picks))S={...S,...d};all();route()};
+let old=null;try{old=JSON.parse(sessionStorage.getItem('kaps-trip'))}catch{}
+start(old);
+}
+</script>
+</body>
+</html>
